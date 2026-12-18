@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DotnetVX.Api/DotnetVX.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DotnetVX.Tests/DotnetVX.Tests.csproj" />
+  </Folder>
+</Solution>

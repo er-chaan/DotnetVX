@@ -1,0 +1,11 @@
+@DotnetVX.Api_HostAddress = http://localhost:5140
+
+GET {{DotnetVX.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{DotnetVX.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
