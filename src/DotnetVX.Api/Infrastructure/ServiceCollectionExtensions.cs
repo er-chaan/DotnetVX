@@ -13,7 +13,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using Scalar.AspNetCore;
 
 namespace DotnetVX.Api.Infrastructure;
 
@@ -123,9 +122,10 @@ public static class ServiceCollectionExtensions
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
-            app.MapScalarApiReference(options =>
+            app.UseSwaggerUI(options =>
             {
-                options.Title = "DotnetVX API Reference";
+                options.SwaggerEndpoint("/openapi/v1.json", "DotnetVX v1");
+                options.DocumentTitle = "DotnetVX API Reference";
             });
         }
 

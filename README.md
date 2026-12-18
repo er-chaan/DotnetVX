@@ -22,7 +22,7 @@ DotnetVX focuses on **restraint, clarity, and enforced boundaries**:
 - **Thin Explicit Controllers + Composition:** Plural REST routes (`/api/users`, `/api/users/{id}`, `/api/users/{id}/activate`), `[EndpointSummary]` OpenAPI metadata, and reusable `ToPagedResultAsync()` extensions instead of rigid CRUD base classes.
 - **Universal Auth & RBAC (`IAuthService` + `IClaimsTransformation`):** Ships with working JWT + refresh-token rotation and `[RequirePermission("users:write")]` policies—ready to adapt to Microsoft Entra ID or OIDC.
 - **EF Core + Raw SQL / Stored Procedure Pattern:** Uses EF Core SQLite out of the box (zero Docker needed locally) alongside a `SqlQueryRaw` summary endpoint showing clean reporting queries.
-- **Production Essentials Built-In:** `IExceptionHandler` → RFC 9457 `ProblemDetails`, `CorrelationIdMiddleware`, validated `IOptions<T>` (`ValidateOnStart()`), `/health/live` & `/health/ready`, Rate Limiting, OpenAPI + Scalar UI, and a multi-stage `Dockerfile`.
+- **Production Essentials Built-In:** `IExceptionHandler` → RFC 9457 `ProblemDetails`, `CorrelationIdMiddleware`, validated `IOptions<T>` (`ValidateOnStart()`), `/health/live` & `/health/ready`, Rate Limiting, OpenAPI + Swagger UI, and a multi-stage `Dockerfile`.
 
 ---
 
@@ -55,7 +55,7 @@ dotnet restore
 dotnet run --project src/DotnetVX.Api
 ```
 
-- **OpenAPI + Scalar Interactive Docs (Development):** `https://localhost:<port>/scalar/v1` (or `http://localhost:<port>/scalar/v1`)
+- **OpenAPI + Swagger UI (Development):** `http://localhost:5140/swagger` (backed by `/openapi/v1.json`)
 - **Health Checks:** `/health/live` and `/health/ready`
 
 ### Built-in Demo Accounts (Development Seed)
